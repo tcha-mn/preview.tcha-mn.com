@@ -20,7 +20,7 @@ export interface RawClass {
   spots: number;
   price: number;
   preview_image: StandardImageAsset;
-  instructors: Instructor[];
+  instructors?: Instructor[] | null;
   classTimes: { _type: string; start: string; end: string };
   registration_open: string;
   registration_close: string;
@@ -41,8 +41,9 @@ export interface RawClass {
 }
 export interface ParsedClass extends Omit<
   RawClass,
-  'dates' | 'registration_open' | 'registration_close' | 'registration_link' | 'early_registration_end'
+  'dates' | 'instructors' | 'registration_open' | 'registration_close' | 'registration_link' | 'early_registration_end'
 > {
+  instructors: Instructor[];
   isOpenForRegistration: boolean;
   isEarlyRegistration: boolean;
   registration_open: DateTime;
@@ -103,6 +104,7 @@ export function parseRawClass({
   registration_open,
   registration_close,
   early_registration_end,
+  instructors,
   ...c
 }: RawClass): ParsedClass {
   const start = parseDate(dates.start);
@@ -116,6 +118,7 @@ export function parseRawClass({
   const isRecurring = frequency !== 'once';
   return {
     ...c,
+    instructors: instructors ?? [],
     isOpenForRegistration: registrationOpen < now && registrationClose >= now.startOf('day'),
     isEarlyRegistration: !c.no_early_registration_discount && earlyRegistrationEnd > now,
     early_registration_end: earlyRegistrationEnd,

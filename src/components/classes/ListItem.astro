@@ -32,7 +32,7 @@ const { classItem } = Astro.props;
       </h5>
       <span>
         {
-          classItem.instructors != null &&
+          classItem.instructors.length > 0 ? (
             classItem.instructors.map((instructor) => (
               <div class="flex items-center gap-4">
                 <Avatar img={urlFor(instructor.headshot).size(150, 150).url()} size="md" rounded>
@@ -41,6 +41,9 @@ const { classItem } = Astro.props;
                 </Avatar>
               </div>
             ))
+          ) : (
+            <span class="text-sm text-gray-600 italic dark:text-gray-300">Instructor to be announced</span>
+          )
         }
       </span>
       {
@@ -234,11 +237,15 @@ const { classItem } = Astro.props;
         id={'class-' + classItem._id + '-instructor-heading'}
         class="mt-4 mb-4 inline-flex items-center text-xl font-semibold dark:text-white"
       >
-        Instructor{classItem.instructors.length !== 1 ? 's' : ''}
+        {
+          classItem.instructors.length === 0
+            ? 'Instructor'
+            : `Instructor${classItem.instructors.length !== 1 ? 's' : ''}`
+        }
       </h4>
       <div class="flex flex-wrap items-start gap-6">
         {
-          classItem.instructors != null &&
+          classItem.instructors.length > 0 ? (
             classItem.instructors.map((instructor) => (
               <>
                 <SanityImage image={instructor.headshot} alt={instructor.name} className="shrink-0 grow-0 basis-40" />
@@ -249,6 +256,9 @@ const { classItem } = Astro.props;
                 </div>
               </>
             ))
+          ) : (
+            <p class="text-gray-600 italic dark:text-gray-300">Instructor to be announced</p>
+          )
         }
       </div>
     </div>
