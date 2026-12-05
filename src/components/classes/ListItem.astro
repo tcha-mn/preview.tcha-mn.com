@@ -243,18 +243,28 @@ const { classItem } = Astro.props;
             : `Instructor${classItem.instructors.length !== 1 ? 's' : ''}`
         }
       </h4>
-      <div class="flex flex-wrap items-start gap-6">
+      <div class="space-y-6">
         {
           classItem.instructors.length > 0 ? (
             classItem.instructors.map((instructor) => (
-              <>
-                <SanityImage image={instructor.headshot} alt={instructor.name} className="shrink-0 grow-0 basis-40" />
-                <div class="shrink grow basis-80">
-                  <h5 class="font-semibold">{instructor.name}</h5>
-                  <div class="text-xs text-gray-500 dark:text-gray-400">{listify(instructor.class_types)}</div>
-                  <div class="mt-2 flex flex-col gap-2" set:html={toHTML(instructor.bio)} />
-                </div>
-              </>
+              <div class="flow-root">
+                <figure class="float-left mr-4 mb-2 w-36 sm:w-44">
+                  <SanityImage
+                    image={instructor.headshot}
+                    alt={instructor.name}
+                    width={384}
+                    height={384}
+                    sizes="(min-width: 640px) 11rem, 9rem"
+                    mode="cover"
+                    className="aspect-square w-full rounded-md object-cover"
+                  />
+                  <figcaption class="mt-2">
+                    <h5 class="text-sm leading-tight font-semibold dark:text-white">{instructor.name}</h5>
+                    <div class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">{listify(instructor.class_types)}</div>
+                  </figcaption>
+                </figure>
+                <div class="space-y-2" set:html={toHTML(instructor.bio)} />
+              </div>
             ))
           ) : (
             <p class="text-gray-600 italic dark:text-gray-300">Instructor to be announced</p>
