@@ -113,10 +113,16 @@ const pdfHref = pdfLink ? (pdfLink.startsWith('http') ? `${pdfLink}?dl=` : pdfLi
 
     <!-- Desktop grid table (md+) -->
     <div class="hidden overflow-x-auto md:block">
-      <table class="w-full border-collapse text-center text-xs text-gray-900">
+      <table class="w-full table-fixed border-collapse text-center text-xs text-gray-900">
+        <colgroup>
+          <col class="w-24" />
+          {Array.from({ length: totalSubCols }).map(() => (
+            <col />
+          ))}
+        </colgroup>
         <thead>
           <tr class="bg-[#D9D9D9]">
-            <th class="w-24 border border-gray-700 px-2 py-2 font-bold">{semester.name}</th>
+            <th class="border border-gray-700 px-2 py-2 font-bold">{semester.name}</th>
             {model.categories.map((cat) => (
               <th colspan={model.colCounts[cat] ?? 1} class="border border-gray-700 px-2 py-2 font-bold">
                 {CATEGORY_LABELS[cat] ?? cat}
