@@ -83,19 +83,26 @@ test('buildScheduleModel groups identical custom date ranges onto a shared footn
     name: 'Spring 2027',
     dates: { start: d('2027-01-20'), end: d('2027-04-28'), breaks: [d('2027-03-24')] },
   });
-  const miniDates = { start: d('2027-01-20'), end: d('2027-02-24') };
+  const session1Dates = { start: d('2027-01-20'), end: d('2027-02-24') };
+  const session2Dates = { start: d('2027-03-03'), end: d('2027-04-28') };
   const classes: ScheduleClass[] = [
     makeClass({
       title: 'Mini 1',
       class_type: 'Drama',
       classTimes: { start: '9:00am', end: '10:00am' },
-      dates: miniDates,
+      dates: session1Dates,
     }),
     makeClass({
       title: 'Mini 2',
       class_type: 'Drama',
       classTimes: { start: '10:00am', end: '11:00am' },
-      dates: miniDates,
+      dates: session1Dates,
+    }),
+    makeClass({
+      title: 'Mini 3',
+      class_type: 'Drama',
+      classTimes: { start: '9:00am', end: '10:00am' },
+      dates: session2Dates,
     }),
     makeClass({
       title: 'Full Semester Choir',
@@ -106,7 +113,15 @@ test('buildScheduleModel groups identical custom date ranges onto a shared footn
   ];
 
   const model = buildScheduleModel(semester, classes);
-  assert.deepEqual(model.footnotes, ['* Meets Jan 20–Feb 24 (6 weeks)']);
+  assert.deepEqual(model.footnotes, ['• Short session: Jan 20–Feb 24 (6 weeks)', '• Mini 3: Mar 3–Apr 28 (8 weeks)']);
+  const dramaClasses = model.rows
+    .filter((r) => r.type === 'block')
+    .flatMap((r) => r.grid.Drama ?? [])
+    .filter((c) => c !== null);
+  assert.deepEqual(
+    dramaClasses.map((c) => c.customDateLabel),
+    ['Jan 20–Feb 24', 'Mar 3–Apr 28', 'Jan 20–Feb 24']
+  );
 });
 
 test('generateBlockSchedulePdf renders a valid PDF buffer', async () => {

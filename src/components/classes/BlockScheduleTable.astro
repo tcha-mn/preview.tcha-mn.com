@@ -96,13 +96,9 @@ const pdfHref = pdfLink ? (pdfLink.startsWith('http') ? `${pdfLink}?dl=` : pdfLi
                           {cls.moreInfoLink ? (
                             <a href={cls.moreInfoLink} class="hover:underline">
                               {cls.title}
-                              {cls.footnoteMarker ?? ''}
                             </a>
                           ) : (
-                            <>
-                              {cls.title}
-                              {cls.footnoteMarker ?? ''}
-                            </>
+                            cls.title
                           )}
                         </div>
                         <span class="shrink-0 rounded bg-white/70 px-1.5 py-0.5 text-[10px] font-semibold text-gray-800">
@@ -115,6 +111,14 @@ const pdfHref = pdfLink ? (pdfLink.startsWith('http') ? `${pdfLink}?dl=` : pdfLi
                         </span>
                         <span>{formatClassDetail(cls, row)}</span>
                       </div>
+                      {cls.customDateLabel && (
+                        <div class="mt-1.5">
+                          <span class="inline-flex items-center gap-1 rounded-full border border-gray-700/30 bg-white/85 px-2 py-0.5 text-[11px] font-semibold text-gray-900">
+                            <Icon name="tabler:calendar" class="h-3 w-3 shrink-0" />
+                            {cls.customDateLabel}
+                          </span>
+                        </div>
+                      )}
                     </div>
                   ))
               )}
@@ -171,19 +175,23 @@ const pdfHref = pdfLink ? (pdfLink.startsWith('http') ? `${pdfLink}?dl=` : pdfLi
                           {cls.moreInfoLink ? (
                             <a href={cls.moreInfoLink} class="hover:underline">
                               {cls.title}
-                              {cls.footnoteMarker ?? ''}
                             </a>
                           ) : (
-                            <>
-                              {cls.title}
-                              {cls.footnoteMarker ?? ''}
-                            </>
+                            cls.title
                           )}
                         </div>
                         <div class="mt-0.5 text-[11px] text-gray-800 italic">
                           {cls.instructors.length > 0 ? cls.instructors.map((i) => i.name).join(', ') : 'TBA'}
                         </div>
                         <div class="mt-0.5 text-[11px]">{formatClassDetail(cls, row)}</div>
+                        {cls.customDateLabel && (
+                          <div class="mt-1">
+                            <span class="inline-flex items-center gap-1 rounded-full border border-gray-700/30 bg-white/85 px-2 py-0.5 text-[10px] font-semibold text-gray-900">
+                              <Icon name="tabler:calendar" class="h-3 w-3 shrink-0" />
+                              {cls.customDateLabel}
+                            </span>
+                          </div>
+                        )}
                       </td>
                     ) : (
                       <td class="border border-gray-700 bg-white px-2 py-2" />

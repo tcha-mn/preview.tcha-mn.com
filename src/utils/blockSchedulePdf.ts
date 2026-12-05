@@ -20,6 +20,7 @@ export interface ScheduleClass {
   dates: {
     start: DateTime;
     end: DateTime;
+    breaks?: DateTime[];
   };
   moreInfoLink?: string;
 }
@@ -31,6 +32,7 @@ export interface ScheduledClassItem extends ScheduleClass {
   endMin: number;
   band: GradeBand;
   footnoteMarker?: string;
+  customDateLabel?: string;
 }
 
 export interface ScheduleBlockRow {
@@ -168,9 +170,18 @@ export function formatClassDetail(cls: ScheduledClassItem, row: ScheduleBlockRow
   return `${timePrefix}${gradesText}`;
 }
 
-function weeksInclusive(start: DateTime, end: DateTime): number {
-  const diffDays = end.startOf('day').diff(start.startOf('day'), 'days').days;
-  return Math.max(1, Math.round(diffDays / 7) + 1);
+function weeksInclusive(start: DateTime, end: DateTime, breaks: DateTime[] = []): number {
+  const startDay = start.startOf('day');
+  const endDay = end.startOf('day');
+  const diffDays = endDay.diff(startDay, 'days').days;
+  const totalWeeks = Math.round(diffDays / 7) + 1;
+  const uniqueBreaksInRange = new Set(
+    breaks
+      .map((b) => b.startOf('day'))
+      .filter((b) => b >= startDay && b <= endDay)
+      .map((b) => b.toISODate())
+  );
+  return Math.max(1, totalWeeks - uniqueBreaksInRange.size);
 }
 
 export function buildScheduleModel(semester: ScheduleSemester, rawClasses: ScheduleClass[]): ScheduleModel {
@@ -298,19 +309,18 @@ export function buildScheduleModel(semester: ScheduleSemester, rawClasses: Sched
   }
 
   const footnotes: string[] = [];
-  let starCount = 0;
   for (const group of footnoteGroups.values()) {
-    starCount += 1;
-    const marker = '*'.repeat(starCount);
-    for (const cls of group.classes) {
-      cls.footnoteMarker = marker;
-    }
-    const weeks = weeksInclusive(group.start, group.end);
-    const prefix = group.classes.length === 1 ? `${group.classes[0].title} meets` : 'Meets';
-    const range = group.start.hasSame(group.end, 'day')
+    const shortRange = group.start.hasSame(group.end, 'day')
       ? formatDateShort(group.start)
-      : `${formatDateShort(group.start)}–${formatDateShort(group.end)} (${weeks} weeks)`;
-    footnotes.push(`${marker} ${prefix} ${range}`);
+      : `${formatDateShort(group.start)}–${formatDateShort(group.end)}`;
+    for (const cls of group.classes) {
+      cls.customDateLabel = shortRange;
+    }
+    const groupBreaks = [...(semester.dates.breaks ?? []), ...group.classes.flatMap((cls) => cls.dates.breaks ?? [])];
+    const weeks = weeksInclusive(group.start, group.end, groupBreaks);
+    const prefix = group.classes.length === 1 ? `${group.classes[0].title}: ` : 'Short session: ';
+    const range = group.start.hasSame(group.end, 'day') ? shortRange : `${shortRange} (${weeks} weeks)`;
+    footnotes.push(`• ${prefix}${range}`);
   }
 
   const latestEndMin = classes.length > 0 ? Math.max(...classes.map((c) => c.endMin)) : 16 * 60;
@@ -444,22 +454,19 @@ export function renderBlockSchedulePdf(model: ScheduleModel): Promise<Buffer> {
             if (cls) {
               const padX = 5;
               const innerW = subColW - padX * 2;
-              const titleText = `${cls.title}${cls.footnoteMarker ?? ''}`;
+              const titleText = cls.title;
               const instructorText = cls.instructors.length > 0 ? cls.instructors.map((i) => i.name).join(', ') : 'TBA';
-              const gradesText = cls.grades.min && cls.grades.max ? `${cls.grades.min}-${cls.grades.max}` : '';
-              const isNonStandardTime = cls.startMin !== row.startMin || cls.endMin !== row.endMin;
-              const timePrefix = isNonStandardTime
-                ? `${formatTimeWithMinutes(cls.startMin)}-${formatTimeWithMinutes(cls.endMin)}, `
-                : '';
-              const detailText = `${timePrefix}${gradesText}`;
+              const detailText = formatClassDetail(cls, row);
 
               doc.font('Helvetica-Bold').fontSize(9);
               const titleH = doc.heightOfString(titleText, { width: innerW, align: 'center' });
-              const instH = 11;
-              const detailH = 11;
-              const gap = titleH > 14 ? 3 : 6;
-              const totalTextH = titleH + gap + instH + gap + detailH;
-              const startY = y + Math.max(4, (blockH - totalTextH) / 2);
+              const isCompactBadge = Boolean(cls.customDateLabel) && titleH > 14;
+              const instH = isCompactBadge ? 9.5 : 10;
+              const detailH = isCompactBadge ? 9.5 : 10;
+              const badgeH = cls.customDateLabel ? (isCompactBadge ? 11 : 12) : 0;
+              const gap = cls.customDateLabel ? (isCompactBadge ? 1.5 : 3) : titleH > 14 ? 3 : 6;
+              const totalTextH = titleH + gap + instH + gap + detailH + (cls.customDateLabel ? gap + badgeH : 0);
+              const startY = y + Math.max(2.5, (blockH - totalTextH) / 2);
 
               doc
                 .font('Helvetica-Bold')
@@ -481,6 +488,19 @@ export function renderBlockSchedulePdf(model: ScheduleModel): Promise<Buffer> {
                   width: innerW,
                   align: 'center',
                 });
+
+              if (cls.customDateLabel) {
+                doc.font('Helvetica-Bold').fontSize(7.5);
+                const labelW = Math.min(innerW, doc.widthOfString(cls.customDateLabel) + 10);
+                const pillX = cx + (subColW - labelW) / 2;
+                const pillY = startY + titleH + gap + instH + gap + detailH + gap;
+                doc.save().roundedRect(pillX, pillY, labelW, badgeH, 5).fillAndStroke('#FFFFFF', '#666666').restore();
+                doc
+                  .font('Helvetica-Bold')
+                  .fontSize(7.5)
+                  .fillColor(COLORS.text)
+                  .text(cls.customDateLabel, pillX, pillY + 2, { width: labelW, align: 'center' });
+              }
             }
             cx += subColW;
           }
