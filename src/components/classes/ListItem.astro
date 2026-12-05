@@ -119,15 +119,15 @@ const { classItem } = Astro.props;
       </button>
       {
         (classItem.isEarlyRegistration || classItem.isOpenForRegistration) && (
-          <div class="text-muted text-sm italic">
+          <div class="text-muted mt-3 space-y-1 text-sm italic">
             {classItem.isOpenForRegistration && (
-              <>Registration closes {classItem.registration_close.toLocaleString(DateTime.DATE_MED)}</>
+              <p>Registration closes {classItem.registration_close.toLocaleString(DateTime.DATE_MED)}</p>
             )}
             {classItem.isEarlyRegistration && (
-              <>
+              <p>
                 Early registration discount expires{' '}
                 {classItem.early_registration_end!.toLocaleString(DateTime.DATE_MED)}
-              </>
+              </p>
             )}
           </div>
         )
