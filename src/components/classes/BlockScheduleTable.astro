@@ -1,0 +1,223 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { ClassType } from '~/queries/ClassType';
+import type { ParsedClass } from '~/queries/Classes';
+import type { Semester } from '~/queries/Semester';
+import {
+  buildScheduleModel,
+  CATEGORY_LABELS,
+  formatClassDetail,
+  formatDateShort,
+  formatTimeWithMinutes,
+  GRADE_BAND_META,
+  type GradeBand,
+} from '~/utils/blockSchedulePdf';
+
+export interface Props {
+  semester: Semester;
+  classes: ParsedClass[];
+  pdfLink?: string;
+}
+
+const { semester, classes, pdfLink } = Astro.props;
+const model = buildScheduleModel(semester, classes);
+if (model.rows.length === 0) return;
+
+const totalSubCols = model.categories.reduce((sum, cat) => sum + (model.colCounts[cat] ?? 1), 0);
+const totalCols = 1 + totalSubCols;
+const bandKeys: GradeBand[] = ['prek', 'earlyElem', 'upperElem', 'secondary'];
+
+const MOBILE_CATEGORY_SHORT: Record<ClassType, string> = {
+  Dance: 'Dance',
+  Choir: 'Music & Choir',
+  Drama: 'Drama',
+  Juggling: 'Juggling',
+};
+
+const dateRangeStr = `${formatDateShort(semester.dates.start)}–${formatDateShort(semester.dates.end, true)}`;
+const breaks = semester.dates.breaks ?? [];
+const breaksStr = breaks.length > 0 ? `No class: ${breaks.map((d) => formatDateShort(d)).join(', ')}` : '';
+const pdfHref = pdfLink ? (pdfLink.startsWith('http') ? `${pdfLink}?dl=` : pdfLink) : undefined;
+---
+
+<details class="group mb-8 rounded-lg border border-gray-200 bg-white shadow-xs dark:border-gray-700 dark:bg-gray-900">
+  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg px-4 py-3 text-sm font-medium text-gray-900 select-none hover:bg-gray-50 dark:text-gray-100 dark:hover:bg-gray-800">
+    <span class="inline-flex items-center gap-2">
+      <Icon name="tabler:table" class="h-4 w-4 text-blue-600 dark:text-blue-400" />
+      <span>View {semester.name} Block Schedule</span>
+    </span>
+    <Icon
+      name="tabler:chevron-down"
+      class="h-4 w-4 shrink-0 text-gray-500 transition-transform duration-200 group-open:rotate-180 dark:text-gray-400"
+    />
+  </summary>
+
+  <div class="border-t border-gray-200 p-3 sm:p-4 dark:border-gray-700">
+    <!-- Mobile stacked timeline (< md) -->
+    <div class="space-y-3 md:hidden">
+      {model.rows.map((row) =>
+        row.type === 'break' ? (
+          <div class="flex items-center justify-between rounded-md border border-gray-300 bg-[#D9D9D9] px-3 py-1.5 text-xs text-gray-900">
+            <span class="font-bold">{row.label}</span>
+            <span class="font-bold italic">{row.title}</span>
+          </div>
+        ) : (
+          <div class="rounded-md border border-gray-200 bg-gray-50 p-2.5 dark:border-gray-700 dark:bg-gray-800/60">
+            <div class="mb-2 text-xs font-bold tracking-wide text-gray-700 uppercase dark:text-gray-300">
+              {row.label}
+            </div>
+            <div class="space-y-2">
+              {model.categories.flatMap((cat) =>
+                (row.grid[cat] ?? [])
+                  .filter((cls): cls is NonNullable<typeof cls> => cls !== null)
+                  .map((cls) => (
+                    <div
+                      class="rounded border border-gray-700/40 px-3 py-2 text-gray-900"
+                      style={`background-color: ${GRADE_BAND_META[cls.band].bg};`}
+                    >
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="text-sm font-bold leading-snug">
+                          {cls.moreInfoLink ? (
+                            <a href={cls.moreInfoLink} class="hover:underline">
+                              {cls.title}
+                              {cls.footnoteMarker ?? ''}
+                            </a>
+                          ) : (
+                            <>
+                              {cls.title}
+                              {cls.footnoteMarker ?? ''}
+                            </>
+                          )}
+                        </div>
+                        <span class="shrink-0 rounded bg-white/70 px-1.5 py-0.5 text-[10px] font-semibold text-gray-800">
+                          {MOBILE_CATEGORY_SHORT[cat] ?? cat}
+                        </span>
+                      </div>
+                      <div class="mt-1 flex flex-wrap items-center justify-between gap-x-3 text-xs text-gray-800">
+                        <span class="italic">
+                          {cls.instructors.length > 0 ? cls.instructors.map((i) => i.name).join(', ') : 'TBA'}
+                        </span>
+                        <span>{formatClassDetail(cls, row)}</span>
+                      </div>
+                    </div>
+                  ))
+              )}
+            </div>
+          </div>
+        )
+      )}
+      <div class="rounded-md border border-gray-300 bg-[#D9D9D9] px-3 py-1.5 text-xs font-bold text-gray-900">
+        Out of the Building by {formatTimeWithMinutes(model.latestEndMin, true)}
+      </div>
+    </div>
+
+    <!-- Desktop grid table (md+) -->
+    <div class="hidden overflow-x-auto md:block">
+      <table class="w-full border-collapse text-center text-xs text-gray-900">
+        <thead>
+          <tr class="bg-[#D9D9D9]">
+            <th class="w-24 border border-gray-700 px-2 py-2 font-bold">{semester.name}</th>
+            {model.categories.map((cat) => (
+              <th colspan={model.colCounts[cat] ?? 1} class="border border-gray-700 px-2 py-2 font-bold">
+                {CATEGORY_LABELS[cat] ?? cat}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {model.rows.map((row) =>
+            row.type === 'break' ? (
+              <tr class="bg-[#D9D9D9]">
+                <td class="border border-gray-700 px-2 py-1 font-bold">{row.label}</td>
+                <td colspan={totalSubCols} class="border border-gray-700 px-2 py-1 text-left font-bold italic">
+                  {row.title}
+                </td>
+              </tr>
+            ) : (
+              <tr>
+                <td class="border border-gray-700 bg-white px-2 py-2 align-bottom font-normal whitespace-nowrap">
+                  {row.label}
+                </td>
+                {model.categories.map((cat) =>
+                  (row.grid[cat] ?? []).map((cls) =>
+                    cls ? (
+                      <td
+                        class="border border-gray-700 px-2 py-2 align-middle"
+                        style={`background-color: ${GRADE_BAND_META[cls.band].bg};`}
+                      >
+                        <div class="leading-snug font-bold">
+                          {cls.moreInfoLink ? (
+                            <a href={cls.moreInfoLink} class="hover:underline">
+                              {cls.title}
+                              {cls.footnoteMarker ?? ''}
+                            </a>
+                          ) : (
+                            <>
+                              {cls.title}
+                              {cls.footnoteMarker ?? ''}
+                            </>
+                          )}
+                        </div>
+                        <div class="mt-0.5 text-[11px] text-gray-800 italic">
+                          {cls.instructors.length > 0 ? cls.instructors.map((i) => i.name).join(', ') : 'TBA'}
+                        </div>
+                        <div class="mt-0.5 text-[11px]">{formatClassDetail(cls, row)}</div>
+                      </td>
+                    ) : (
+                      <td class="border border-gray-700 bg-white px-2 py-2" />
+                    )
+                  )
+                )}
+              </tr>
+            )
+          )}
+          <tr class="bg-[#D9D9D9]">
+            <td colspan={totalCols} class="border border-gray-700 px-3 py-1 text-left font-bold">
+              Out of the Building by {formatTimeWithMinutes(model.latestEndMin, true)}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-4 text-xs text-gray-800 dark:text-gray-200">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-bold">Key:</span>
+        {bandKeys.map((band) => (
+          <span
+            class="rounded border border-gray-400 px-2 py-0.5 font-semibold text-gray-900"
+            style={`background-color: ${GRADE_BAND_META[band].bg};`}
+          >
+            {GRADE_BAND_META[band].label}
+          </span>
+        ))}
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <span>
+          <strong>{semester.name} Dates:</strong> {dateRangeStr}
+          {breaksStr && <em class="ml-1">({breaksStr})</em>}
+        </span>
+        {pdfHref && (
+          <a
+            href={pdfHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded border border-blue-400 bg-blue-100 px-2.5 py-1 text-xs font-medium text-blue-800 hover:bg-blue-200 dark:bg-gray-700 dark:text-blue-400 dark:hover:bg-gray-600"
+          >
+            <span>Download PDF</span>
+            <Icon name="tabler:download" class="h-3.5 w-3.5" />
+          </a>
+        )}
+      </div>
+    </div>
+
+    {model.footnotes.length > 0 && (
+      <ul class="mt-2 space-y-0.5 text-xs text-gray-700 dark:text-gray-300">
+        {model.footnotes.map((note) => (
+          <li>{note}</li>
+        ))}
+      </ul>
+    )}
+  </div>
+</details>

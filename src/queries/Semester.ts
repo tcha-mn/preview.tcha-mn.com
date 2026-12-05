@@ -1,4 +1,5 @@
 import type { DateTime } from 'luxon';
+import slugify from 'limax';
 import { makeDataAccess } from './sanity';
 import { parseDate } from '~/utils/dates';
 
@@ -17,6 +18,7 @@ export interface RawSemester {
 
 export interface Semester extends Pick<RawSemester, 'name' | 'block_schedule_pdf'> {
   name: string;
+  slug: string;
   isPopup: boolean;
   dates: {
     day_of_week: string;
@@ -40,12 +42,13 @@ export const SEMESTER_QUERY_FRAGMENT = `{
 export function parseSemester(raw: RawSemester): Semester {
   return {
     name: raw.name,
+    slug: slugify(raw.name),
     isPopup: raw.name === 'Pop-up',
     dates: {
       ...raw.dates,
       start: parseDate(raw.dates.start),
       end: parseDate(raw.dates.end),
-      breaks: raw.dates.breaks?.map((date) => parseDate(date)),
+      breaks: raw.dates.breaks?.map((date) => parseDate(date)) ?? [],
     },
     registration_open: parseDate(raw.registration_open),
     early_registration_end: parseDate(raw.early_registration_end),
