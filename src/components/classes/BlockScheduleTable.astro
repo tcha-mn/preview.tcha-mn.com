@@ -55,6 +55,22 @@ const pdfHref = pdfLink ? (pdfLink.startsWith('http') ? `${pdfLink}?dl=` : pdfLi
   <div class="border-t border-gray-200 p-3 sm:p-4 dark:border-gray-700">
     <!-- Mobile stacked timeline (< md) -->
     <div class="space-y-3 md:hidden">
+      <div
+        class="sticky z-20 -mx-3 -mt-3 border-b border-gray-200 bg-white/95 px-3 py-2 shadow-xs backdrop-blur-xs sm:-mx-4 sm:-mt-4 sm:px-4 dark:border-gray-700 dark:bg-gray-900/95"
+        style="top: var(--tcha-header-h, 4.25rem);"
+      >
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span class="font-bold text-gray-800 dark:text-gray-200">Key:</span>
+          {bandKeys.map((band) => (
+            <span
+              class="rounded border border-gray-400 px-1.5 py-0.5 font-semibold text-gray-900"
+              style={`background-color: ${GRADE_BAND_META[band].bg};`}
+            >
+              {GRADE_BAND_META[band].label}
+            </span>
+          ))}
+        </div>
+      </div>
       {model.rows.map((row) =>
         row.type === 'break' ? (
           <div class="flex items-center justify-between rounded-md border border-gray-300 bg-[#D9D9D9] px-3 py-1.5 text-xs text-gray-900">
@@ -187,7 +203,7 @@ const pdfHref = pdfLink ? (pdfLink.startsWith('http') ? `${pdfLink}?dl=` : pdfLi
     </div>
 
     <div class="mt-4 flex flex-wrap items-center justify-between gap-4 text-xs text-gray-800 dark:text-gray-200">
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="hidden flex-wrap items-center gap-2 md:flex">
         <span class="font-bold">Key:</span>
         {bandKeys.map((band) => (
           <span
@@ -227,3 +243,15 @@ const pdfHref = pdfLink ? (pdfLink.startsWith('http') ? `${pdfLink}?dl=` : pdfLi
     )}
   </div>
 </details>
+
+<script>
+  const syncHeaderHeight = () => {
+    const header = document.querySelector<HTMLElement>('#header[data-aw-sticky-header]');
+    if (header) {
+      document.documentElement.style.setProperty('--tcha-header-h', `${header.offsetHeight}px`);
+    }
+  };
+  document.addEventListener('astro:page-load', syncHeaderHeight);
+  window.addEventListener('resize', syncHeaderHeight);
+  syncHeaderHeight();
+</script>
