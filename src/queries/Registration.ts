@@ -1,5 +1,6 @@
 import { makeDataAccess, type BaseQueryOptions, now, groqDateTimeFromDate } from './sanity';
-import { CLASS_QUERY_FRAGMENT, parseRawClassArray } from './Classes';
+import { CLASS_QUERY_FRAGMENT, parseRawClassArray, type ParsedClass, type RawClass } from './Classes';
+import { enforcePublishedClassApprovalGate } from './approvalGateRuntime';
 
 const OPEN_CLASS_RESTRICTION_FRAGMENT = `*[
   _type == "class"
@@ -15,5 +16,11 @@ ${OPEN_CLASS_RESTRICTION_FRAGMENT} | order(coalesce(registration_close, coalesce
   ${CLASS_QUERY_FRAGMENT(options)}
 `;
 
+const fetchClassesOpenForRegistrationRaw = makeDataAccess<RawClass[]>(classesOpenForRegistrationQuery);
+
 export const isRegistrationOpen = makeDataAccess<boolean>(isRegistrationOpenQuery);
-export const classesOpenForRegistration = makeDataAccess(classesOpenForRegistrationQuery, parseRawClassArray);
+export async function classesOpenForRegistration(): Promise<ParsedClass[]> {
+  const rawClasses = await fetchClassesOpenForRegistrationRaw();
+  await enforcePublishedClassApprovalGate(rawClasses);
+  return parseRawClassArray(rawClasses);
+}

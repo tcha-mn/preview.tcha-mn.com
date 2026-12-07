@@ -1,6 +1,7 @@
 import { makeDynamicDataAccess, type BaseQueryOptions, now, groqDateTimeFromDate } from './sanity';
 import { CLASS_QUERY_FRAGMENT, parseRawClassArray, type ParsedClass, type RawClass } from './Classes';
 import { SEMESTER_QUERY_FRAGMENT, parseSemester, type Semester } from './Semester';
+import { enforcePublishedClassApprovalGate } from './approvalGateRuntime';
 
 export interface SemesterStringDates {
   name: string;
@@ -56,4 +57,10 @@ function processResults(raw: Result): ProcessedResult {
     .sort((a, b) => Number(b.semester.isPopup) - Number(a.semester.isPopup));
 }
 
-export const fetchAll = makeDynamicDataAccess(QUERY, processResults);
+const fetchAllRaw = makeDynamicDataAccess<Result, QueryOptions>(QUERY);
+
+export async function fetchAll(options: Omit<QueryOptions, keyof BaseQueryOptions>): Promise<ProcessedResult> {
+  const raw = await fetchAllRaw(options);
+  await enforcePublishedClassApprovalGate(raw.flatMap(({ classes }) => classes));
+  return processResults(raw);
+}

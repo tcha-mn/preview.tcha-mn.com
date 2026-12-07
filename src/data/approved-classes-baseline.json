@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "description": "Explicit migration baseline of pre-portal published classes. Refresh with `npm run baseline:classes -- --write` without fabricating board approvals.",
+  "generatedAt": null,
+  "classes": {}
+}

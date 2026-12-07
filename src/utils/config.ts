@@ -96,12 +96,18 @@ const getSite = () => {
 };
 
 const getSanity = () => {
-  const _default = {
+  const _default: ClientConfig = {
     dataset: 'production',
     useCdn: false,
     apiVersion: '2024-01-19',
+    perspective: 'published',
   };
-  return merge({}, _default, config?.sanity ?? {}) as ClientConfig;
+  const sanityConfig = merge({}, _default, config?.sanity ?? {}) as ClientConfig;
+  const token = process.env.SANITY_API_TOKEN?.trim();
+  if (token) {
+    sanityConfig.token = token;
+  }
+  return sanityConfig;
 };
 
 const getMetadata = () => {

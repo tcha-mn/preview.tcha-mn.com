@@ -38,10 +38,19 @@ export interface RawClass {
   };
   connect_class_id?: number;
   registration_link?: string;
+  source_proposal_id?: string | null;
+  approval_id?: string | null;
 }
 export interface ParsedClass extends Omit<
   RawClass,
-  'dates' | 'instructors' | 'registration_open' | 'registration_close' | 'registration_link' | 'early_registration_end'
+  | 'dates'
+  | 'instructors'
+  | 'registration_open'
+  | 'registration_close'
+  | 'registration_link'
+  | 'early_registration_end'
+  | 'source_proposal_id'
+  | 'approval_id'
 > {
   instructors: Instructor[];
   isOpenForRegistration: boolean;
@@ -93,7 +102,9 @@ export const CLASS_QUERY_FRAGMENT = ({ picture, includeInstructors = false }: Qu
     "ages": {
       "min": age_minimum,
       "max": age_maximum
-    }
+    },
+    "source_proposal_id": source_proposal._ref,
+    approval_id
   }`;
 };
 
@@ -105,6 +116,8 @@ export function parseRawClass({
   registration_close,
   early_registration_end,
   instructors,
+  source_proposal_id: _sourceProposalId,
+  approval_id: _approvalId,
   ...c
 }: RawClass): ParsedClass {
   const start = parseDate(dates.start);
