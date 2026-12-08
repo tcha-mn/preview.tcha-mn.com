@@ -3,6 +3,7 @@ import { INSTRUCTOR_QUERY_FRAGMENT, type Instructor } from './Instructor';
 import type { ClassType } from './ClassType';
 import { DateTime } from 'luxon';
 import { parseDate } from '../utils/dates';
+import { resolveRegistrationLink } from '../utils/registration';
 import type { StandardImageAsset } from '../types';
 
 export interface QueryOptions extends BaseQueryOptions {
@@ -139,9 +140,7 @@ export function parseRawClass({
     registration_open: registrationOpen,
     registration_close: registrationClose,
     moreInfoLink: `/${c.class_type.toLowerCase()}/#class-${c._id}`,
-    registrationLink: connect_class_id
-      ? `https://www.care.com/connect/tcha/series/${connect_class_id}`
-      : registration_link,
+    registrationLink: resolveRegistrationLink(connect_class_id, registration_link),
     dates: {
       ...dates,
       start,
