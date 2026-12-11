@@ -7,6 +7,7 @@ import {
   APPROVAL_PROPOSALS_QUERY,
   assertPublishedClassesApproved,
   deriveInstructionalMinutes,
+  loadApprovalBaseline,
   verifyPublishedClasses,
   type ApprovalBaselineConfig,
   type ApprovalProposalRecord,
@@ -301,4 +302,15 @@ test('keeps private proposal fields and Sanity credentials out of queries and cl
   const sanityImageSource = fs.readFileSync(path.join(REPO_ROOT, 'src/components/common/SanityImage.astro'), 'utf8');
   assert.equal(sanityImageSource.includes('SANITY.token'), false);
   assert.equal(sanityImageSource.includes('SANITY_API_TOKEN'), false);
+});
+
+test('loadApprovalBaseline returns the bundled baseline entries by default', () => {
+  const baseline = loadApprovalBaseline();
+  const baselineOnDisk = JSON.parse(
+    fs.readFileSync(path.join(REPO_ROOT, 'src/data/approved-classes-baseline.json'), 'utf8')
+  ) as ApprovalBaselineConfig;
+
+  assert.equal(baseline.schemaVersion, baselineOnDisk.schemaVersion);
+  assert.equal(Object.keys(baseline.classes).length, Object.keys(baselineOnDisk.classes).length);
+  assert.ok(Object.keys(baseline.classes).length > 0);
 });

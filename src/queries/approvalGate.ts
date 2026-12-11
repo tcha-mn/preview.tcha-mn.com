@@ -1,14 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import defaultBaseline from '../data/approved-classes-baseline.json' with { type: 'json' };
 
 const TIME_PATTERN = /^\s*(1[012]|[1-9]):([0-5][0-9])\s*(am|pm)\s*$/i;
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] as const;
 
-export const DEFAULT_BASELINE_PATH = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  '../data/approved-classes-baseline.json'
-);
+export const DEFAULT_BASELINE_PATH = path.resolve(process.cwd(), 'src/data/approved-classes-baseline.json');
 
 /**
  * Minimal explicit GROQ projection for build-time approval verification.
@@ -251,17 +248,24 @@ export function parseApprovalGateMode(value?: string | null): ApprovalGateMode {
   throw new Error(`Invalid APPROVAL_GATE_MODE value "${value}". Expected "auto", "enforce", or "off".`);
 }
 
-export function loadApprovalBaseline(baselinePath = DEFAULT_BASELINE_PATH): ApprovalBaselineConfig {
-  if (!fs.existsSync(baselinePath)) {
-    return { schemaVersion: 1, generatedAt: null, classes: {} };
-  }
-  const parsed = JSON.parse(fs.readFileSync(baselinePath, 'utf8')) as Partial<ApprovalBaselineConfig>;
+function normalizeApprovalBaseline(parsed: Partial<ApprovalBaselineConfig>): ApprovalBaselineConfig {
   return {
     schemaVersion: parsed.schemaVersion ?? 1,
     description: parsed.description,
     generatedAt: parsed.generatedAt ?? null,
     classes: parsed.classes && typeof parsed.classes === 'object' ? parsed.classes : {},
   };
+}
+
+export function loadApprovalBaseline(baselinePath?: string): ApprovalBaselineConfig {
+  if (!baselinePath) {
+    return normalizeApprovalBaseline(defaultBaseline as Partial<ApprovalBaselineConfig>);
+  }
+  if (!fs.existsSync(baselinePath)) {
+    return { schemaVersion: 1, generatedAt: null, classes: {} };
+  }
+  const parsed = JSON.parse(fs.readFileSync(baselinePath, 'utf8')) as Partial<ApprovalBaselineConfig>;
+  return normalizeApprovalBaseline(parsed);
 }
 
 function comparePublicTerms(
