@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "description": "Explicit migration baseline of pre-portal published classes. Refresh with `npm run baseline:classes -- --write` without fabricating board approvals.",
-  "generatedAt": "2026-12-09T13:38:02.817Z",
+  "generatedAt": "2026-12-30T20:52:21.211Z",
   "classes": {
     "b201bbaa-0e17-4973-82b9-fe4e1de6d2a5": {
       "title": "Adventures with Bluey and Peter Pan",
@@ -15,7 +15,7 @@
         "end": "11:00am"
       },
       "dates_summary": "2024-08-28..2024-12-04",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "f6f9149d-2673-4cbb-baa2-021aeb89f389": {
       "title": "Auria",
@@ -29,7 +29,7 @@
         "end": "2:30pm"
       },
       "dates_summary": "2024-08-28..2024-12-04",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "25f01ae6-6122-4a3a-82e5-6392b26e8597": {
       "title": "Ballet/Tap",
@@ -43,7 +43,7 @@
         "end": "12:15pm"
       },
       "dates_summary": "2024-08-28..2024-12-04",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "430c6abf-4153-400c-9b36-12162ed72752": {
       "title": "Ballet/Tap",
@@ -57,7 +57,7 @@
         "end": "1:30pm"
       },
       "dates_summary": "2024-08-28..2024-12-04",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "731e8f37-0069-403d-9c41-d3f647cfda92": {
       "title": "Cantabile",
@@ -71,7 +71,7 @@
         "end": "11:00am"
       },
       "dates_summary": "2024-08-28..2024-12-04",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "24c0d798-5fc2-4312-a042-e2e97df2fca8": {
       "title": "Concordia",
@@ -85,7 +85,7 @@
         "end": "2:30pm"
       },
       "dates_summary": "2024-08-28..2024-12-04",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "abd185b4-e7a7-42a1-a677-060b968a4aaa": {
       "title": "Divino Voce",
@@ -99,7 +99,7 @@
         "end": "4:00pm"
       },
       "dates_summary": "2024-08-28..2024-12-04",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "74af7c3b-0aeb-4f6a-b91f-eb45506b2479": {
       "title": "Elementary Musical Theatre",
@@ -113,7 +113,7 @@
         "end": "12:15pm"
       },
       "dates_summary": "2024-08-28..2024-12-04",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "7e7cb0be-6e48-4c8e-b913-3c9aebb24f63": {
       "title": "Gloria Voce",
@@ -127,7 +127,7 @@
         "end": "1:30pm"
       },
       "dates_summary": "2024-08-28..2024-12-04",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "c2d9c977-a418-4b35-94ba-93fc068e9c1e": {
       "title": "Improvabet: Short Form Comedy Improv Essentials",
@@ -141,7 +141,7 @@
         "end": "2:45pm"
       },
       "dates_summary": "2024-08-28..2024-12-04",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "1ecd9267-cf42-427f-aae5-66d163b2f75a": {
       "title": "Music Explorers",
@@ -155,7 +155,7 @@
         "end": "9:45am"
       },
       "dates_summary": "2024-08-28..2024-12-04",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "80d93cad-94d8-4da7-8549-62c0a846dd97": {
       "title": "Music Makers",
@@ -169,7 +169,7 @@
         "end": "1:30pm"
       },
       "dates_summary": "2024-08-28..2024-12-04",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "c5a48044-945e-4000-b1ad-e9d4a12e55cf": {
       "title": "Music Theory and Musicality",
@@ -183,7 +183,7 @@
         "end": "12:15pm"
       },
       "dates_summary": "2024-08-28..2024-12-04",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "b03ce9cf-fb64-4446-b0c9-309e4734c04d": {
       "title": "Stage Management Essentials",
@@ -197,7 +197,7 @@
         "end": "12:15pm"
       },
       "dates_summary": "2024-08-28..2024-12-04",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "3cceae62-c254-48a7-9122-5df2f85a8522": {
       "title": "Storytelling: An Art, A Science, A Gift",
@@ -211,7 +211,7 @@
         "end": "11:00am"
       },
       "dates_summary": "2024-08-28..2024-12-04",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "c1833792-1627-43d7-a3b7-9a7b58088682": {
       "title": "Tap/Jazz",
@@ -225,7 +225,7 @@
         "end": "2:45pm"
       },
       "dates_summary": "2024-08-28..2024-12-04",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "45e36053-561d-4548-b280-e0d4ac519a4c": {
       "title": "Advanced Acting",
@@ -239,7 +239,7 @@
         "end": "1:30pm"
       },
       "dates_summary": "2025-08-27..2025-12-03",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "6d21ed9e-217b-4fab-83a3-af0eb20b7626": {
       "title": "Auria",
@@ -253,7 +253,7 @@
         "end": "2:30pm"
       },
       "dates_summary": "2025-08-27..2025-12-03",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "707f2d1d-e5ee-42b1-b9c0-1adf114a3a18": {
       "title": "Ballet/Tap",
@@ -267,7 +267,7 @@
         "end": "1:30pm"
       },
       "dates_summary": "2025-08-27..2025-12-03",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "067221fc-4fe7-440f-b2b6-c2e223399a95": {
       "title": "Cantabile",
@@ -281,7 +281,7 @@
         "end": "11:00am"
       },
       "dates_summary": "2025-08-27..2025-12-03",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "0d4f7710-f120-4504-98a2-c55d86d9fbae": {
       "title": "Concordia",
@@ -295,7 +295,7 @@
         "end": "2:30pm"
       },
       "dates_summary": "2025-08-27..2025-12-03",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "6da7a601-5578-4135-b07e-bc93c374783f": {
       "title": "Divino Voce",
@@ -309,7 +309,7 @@
         "end": "4:00pm"
       },
       "dates_summary": "2025-08-27..2025-12-03",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "f6a2429a-9ae0-4ca2-ba77-b4d2a2fa26bb": {
       "title": "Elementary Musical Theatre",
@@ -323,7 +323,7 @@
         "end": "12:15pm"
       },
       "dates_summary": "2025-08-27..2025-12-03",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "d345360a-3065-4100-9a9a-653305aa5412": {
       "title": "Foundational Acting",
@@ -337,7 +337,7 @@
         "end": "3:45pm"
       },
       "dates_summary": "2025-08-27..2025-12-03",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "dbd30f8f-e4ff-4a67-a08b-c3dfa1cb60d9": {
       "title": "Gloria Voce",
@@ -351,7 +351,7 @@
         "end": "1:30pm"
       },
       "dates_summary": "2025-08-27..2025-12-03",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "03ac7346-7bef-43ca-bc02-873cb7c22d35": {
       "title": "Level 1 Tap/Jazz",
@@ -365,7 +365,7 @@
         "end": "2:45pm"
       },
       "dates_summary": "2025-08-27..2025-12-03",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "581c582b-b16e-41ae-a017-0aa5ba49f6d8": {
       "title": "Level 2 Tap/Jazz",
@@ -379,7 +379,7 @@
         "end": "3:45pm"
       },
       "dates_summary": "2025-08-27..2025-12-03",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "858c020b-90e0-478c-81da-2ba957c052e0": {
       "title": "Music Explorers",
@@ -393,7 +393,7 @@
         "end": "9:45am"
       },
       "dates_summary": "2025-08-27..2025-12-03",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "d43db1fd-9299-468b-9071-cbd331fee094": {
       "title": "Music Makers",
@@ -407,7 +407,7 @@
         "end": "1:30pm"
       },
       "dates_summary": "2025-08-27..2025-12-03",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "9844cc6e-77cd-4cc5-90fe-7040e5aec8c7": {
       "title": "Musical Theater Dance",
@@ -421,7 +421,7 @@
         "end": "12:15pm"
       },
       "dates_summary": "2025-08-27..2025-12-03",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "33d2d7eb-161b-42de-bb02-cd500d4d1cd8": {
       "title": "Once Upon a Stage",
@@ -435,7 +435,7 @@
         "end": "11:00am"
       },
       "dates_summary": "2025-08-27..2025-12-03",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "f712b790-e34f-4feb-b871-cd02ffe5c26c": {
       "title": "Scene Writing for Musicals",
@@ -449,7 +449,7 @@
         "end": "11:00am"
       },
       "dates_summary": "2025-08-27..2025-12-03",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "ca80365b-01b4-4751-97e3-7f646620723b": {
       "title": "Storybook Court: Full of Beans",
@@ -463,7 +463,7 @@
         "end": "10:00am"
       },
       "dates_summary": "2025-08-27..2025-12-03",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "de671999-a1ad-4827-9815-015e854600ba": {
       "title": "Auria",
@@ -477,7 +477,7 @@
         "end": "2:30pm"
       },
       "dates_summary": "2026-08-26..2026-12-02",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "256a964b-fd0a-4007-965e-7e3c22fee49d": {
       "title": "Cantabile",
@@ -491,7 +491,7 @@
         "end": "11:00am"
       },
       "dates_summary": "2026-08-26..2026-12-02",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "a1d06273-390c-43a9-acf7-0fb62718c18c": {
       "title": "Concordia",
@@ -505,7 +505,7 @@
         "end": "2:30pm"
       },
       "dates_summary": "2026-08-26..2026-12-02",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "19004135-96f9-4daa-8ced-86d780bbfc71": {
       "title": "Creative Movement",
@@ -519,7 +519,7 @@
         "end": "12:00pm"
       },
       "dates_summary": "2026-08-26..2026-12-02",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "734b1123-1cd2-45d2-b064-672ee4828802": {
       "title": "Divino Voce",
@@ -533,7 +533,7 @@
         "end": "4:00pm"
       },
       "dates_summary": "2026-08-26..2026-12-02",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "86ef0a1a-1e68-424e-86c3-c20a58dc9d78": {
       "title": "Elementary Musical Theatre",
@@ -547,7 +547,7 @@
         "end": "12:15pm"
       },
       "dates_summary": "2026-08-26..2026-12-02",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "3addc864-9125-4674-ac70-2b81549f9ab1": {
       "title": "Fairy Tale Theatre",
@@ -561,7 +561,7 @@
         "end": "11:00am"
       },
       "dates_summary": "2026-08-26..2026-12-02",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "02d88614-a5ff-4c73-95d2-9083dd07843f": {
       "title": "Gloria Voce",
@@ -575,7 +575,7 @@
         "end": "1:30pm"
       },
       "dates_summary": "2026-08-26..2026-12-02",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "17d61aef-556a-4ce0-af32-44372db8c744": {
       "title": "Intro to Musical Theatre Dance",
@@ -589,7 +589,7 @@
         "end": "11:00am"
       },
       "dates_summary": "2026-08-26..2026-12-02",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "9d716d0d-62af-41db-ae90-abcedc1057be": {
       "title": "Music Explorers",
@@ -603,7 +603,7 @@
         "end": "9:45am"
       },
       "dates_summary": "2026-08-26..2026-12-02",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "78fadf19-4f94-46fc-b045-9247202d18dd": {
       "title": "Music Makers",
@@ -617,7 +617,7 @@
         "end": "1:30pm"
       },
       "dates_summary": "2026-08-26..2026-12-02",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "28433f73-4b76-40a9-8e04-1338ec034f41": {
       "title": "Music Theory",
@@ -631,7 +631,7 @@
         "end": "2:45pm"
       },
       "dates_summary": "2026-08-26..2026-09-30",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "d9cbe238-1bb2-4724-8a70-1f78546aa2f1": {
       "title": "Take the Stage",
@@ -645,7 +645,7 @@
         "end": "10:00am"
       },
       "dates_summary": "2026-08-26..2026-12-02",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "f39fbecd-0e0f-444d-a0ad-f8a7e6d03909": {
       "title": "Tap/Jazz - Level 1",
@@ -659,7 +659,7 @@
         "end": "2:45pm"
       },
       "dates_summary": "2026-08-26..2026-12-02",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "af19bfb7-e7be-4806-9f74-437cd25ec7b3": {
       "title": "Tap/Jazz - Level 2",
@@ -673,7 +673,7 @@
         "end": "3:45pm"
       },
       "dates_summary": "2026-08-26..2026-12-02",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "f5b35686-b8da-4423-a209-6e6cd947e463": {
       "title": "The Puppet Project",
@@ -687,7 +687,7 @@
         "end": "12:15pm"
       },
       "dates_summary": "2026-08-26..2026-12-02",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "6f98f399-559b-4e52-803b-e1f30acb6eec": {
       "title": "\"My First Theatre Audition\" Workshop",
@@ -701,7 +701,7 @@
         "end": "4:00pm"
       },
       "dates_summary": "2025-03-22..2025-03-22",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "fccebbe7-490e-4fc7-b833-688857ea251d": {
       "title": "\"My First Theatre Audition\" Workshop",
@@ -715,7 +715,7 @@
         "end": "4:00pm"
       },
       "dates_summary": "2026-03-21..2026-03-21",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "641713c3-b686-492e-9ef6-1f94e77e0df8": {
       "title": "2026-2027 Drama Club",
@@ -726,7 +726,7 @@
       "instructional_minutes": null,
       "class_times": null,
       "dates_summary": "2026-08-22..2027-05-22",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "a47b6107-f032-4c46-9e22-ae6eac4b9fd3": {
       "title": "Audition Workshop",
@@ -740,7 +740,7 @@
         "end": "12:30pm"
       },
       "dates_summary": "2026-05-06..2026-05-20",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "3f005ba9-b1ec-44b3-9bb5-3f29667f8810": {
       "title": "Drama Club",
@@ -751,7 +751,7 @@
       "instructional_minutes": null,
       "class_times": null,
       "dates_summary": "2024-09-01..2025-05-10",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "40ba08a6-e77e-40a2-a265-18fe09131a0e": {
       "title": "Drama Club",
@@ -762,7 +762,7 @@
       "instructional_minutes": null,
       "class_times": null,
       "dates_summary": "2025-08-01..2026-05-31",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "0ec87f0f-d2e4-47f9-bf1e-ac01599b2584": {
       "title": "Musical Theatre Performance Class",
@@ -776,7 +776,7 @@
         "end": "6:45pm"
       },
       "dates_summary": "2024-01-11..2024-02-22",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "60b5aa9f-4bcb-4c9d-90c5-8c94cc62c160": {
       "title": "Musical Theatre Solos Workshop",
@@ -784,13 +784,13 @@
       "price": 90,
       "no_early_registration_discount": true,
       "early_registration_discount": 0,
-      "instructional_minutes": 960,
+      "instructional_minutes": 720,
       "class_times": {
-        "start": "5:00pm",
-        "end": "7:00pm"
+        "start": "6:30pm",
+        "end": "8:00pm"
       },
       "dates_summary": "2027-01-18..2027-03-08",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "d1ab70ce-38a6-48db-8190-91474c572913": {
       "title": "Musical Theatre Solos Workshop",
@@ -804,7 +804,7 @@
         "end": "7:00pm"
       },
       "dates_summary": "2025-01-09..2025-03-06",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "3a4a298d-12ae-4fba-b6c6-a55745088797": {
       "title": "Singing Harmony: Summer Group Workshops",
@@ -818,7 +818,7 @@
         "end": "5:00pm"
       },
       "dates_summary": "2026-07-06..2026-07-21",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "aee20c10-5416-49cd-8292-6ad8a1942a5b": {
       "title": "Technical Theater Workshop",
@@ -832,7 +832,7 @@
         "end": "11:30am"
       },
       "dates_summary": "2025-07-28..2025-07-30",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "c185f45b-d424-4c54-bc19-7887bd966e5f": {
       "title": "Technical Theater Workshop",
@@ -846,7 +846,7 @@
         "end": "3:00pm"
       },
       "dates_summary": "2026-01-14..2026-01-14",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "7f21de64-7fe2-449a-9100-137eb5521439": {
       "title": "Acting Adventures",
@@ -860,7 +860,7 @@
         "end": "2:00pm"
       },
       "dates_summary": "2024-01-17..2024-05-01",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "eeead7d3-6303-4db5-833e-b1be9599dd6d": {
       "title": "Acting Adventures",
@@ -874,7 +874,7 @@
         "end": "11:20am"
       },
       "dates_summary": "2024-01-17..2024-05-01",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "b4fb9540-3c39-4f98-a191-4c8b10969d1a": {
       "title": "Acting Techniques - Level 2 Theater Class",
@@ -888,7 +888,7 @@
         "end": "12:55pm"
       },
       "dates_summary": "2024-01-17..2024-05-01",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "a0da4454-0078-476c-8004-666e2bf49581": {
       "title": "Auria",
@@ -902,7 +902,7 @@
         "end": "3:25pm"
       },
       "dates_summary": "2024-01-24..2024-05-01",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "0413edaf-bf06-47a7-bb2e-8facce8892ca": {
       "title": "Ballet/Tap",
@@ -916,7 +916,7 @@
         "end": "2:35pm"
       },
       "dates_summary": "2024-01-24..2024-05-01",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "e4a965cc-c40e-4d63-a7f3-4b83be34bf1a": {
       "title": "Ballet/Tap",
@@ -930,7 +930,7 @@
         "end": "1:30pm"
       },
       "dates_summary": "2024-01-24..2024-05-01",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "063845cf-5f5f-4e1c-8bc4-2f1b5809c6c6": {
       "title": "Cantabile",
@@ -944,7 +944,7 @@
         "end": "11:20am"
       },
       "dates_summary": "2024-01-24..2024-05-01",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "2ac802e6-209f-41bf-8b71-5ee2ee6092e9": {
       "title": "Classic Comedy Sketches - Level 3 Theater Class",
@@ -958,7 +958,7 @@
         "end": "3:40pm"
       },
       "dates_summary": "2024-01-17..2024-05-01",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "ec62d697-ca96-4c3b-a0ec-4532191abdd6": {
       "title": "Concordia",
@@ -972,7 +972,7 @@
         "end": "3:25pm"
       },
       "dates_summary": "2024-01-24..2024-05-01",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "48c350b0-81cb-43b4-8519-521d128571be": {
       "title": "Divino Voce",
@@ -986,7 +986,7 @@
         "end": "4:50pm"
       },
       "dates_summary": "2024-01-24..2024-05-01",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "9785266c-6362-4a91-b60a-a5cb2c506e62": {
       "title": "Gloria Voce",
@@ -1000,7 +1000,7 @@
         "end": "2:35pm"
       },
       "dates_summary": "2024-01-24..2024-05-01",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "0852a739-cb18-48e2-8818-ddec67f8e962": {
       "title": "Improv, Skits and Fun!",
@@ -1014,7 +1014,7 @@
         "end": "10:00am"
       },
       "dates_summary": "2024-01-17..2024-05-01",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "37e493db-1256-4029-9b3e-9c29bdb28b26": {
       "title": "Music Explorers",
@@ -1028,7 +1028,7 @@
         "end": "12:10pm"
       },
       "dates_summary": "2024-01-24..2024-05-01",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "208a5912-8a3c-4d58-b2e7-adc52ff56ec6": {
       "title": "Music Makers",
@@ -1042,7 +1042,7 @@
         "end": "1:30pm"
       },
       "dates_summary": "2024-01-24..2024-05-01",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "0617ff6b-6f3b-4b41-bfb6-bb2d95641307": {
       "title": "Tap/Jazz",
@@ -1056,7 +1056,7 @@
         "end": "11:20am"
       },
       "dates_summary": "2024-01-24..2024-05-01",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "8e81b795-4ace-406a-9bfb-6b6ce8153867": {
       "title": "Tap/Jazz",
@@ -1070,7 +1070,7 @@
         "end": "12:25pm"
       },
       "dates_summary": "2024-01-24..2024-05-01",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "9d5925ee-2b7d-4bb6-beeb-ad2143f212bf": {
       "title": "Auria",
@@ -1084,7 +1084,7 @@
         "end": "2:30pm"
       },
       "dates_summary": "2025-01-22..2025-04-30",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "0a0ad5a6-8db4-457c-b2bb-38db504bde4b": {
       "title": "Ballet/Tap",
@@ -1098,7 +1098,7 @@
         "end": "12:15pm"
       },
       "dates_summary": "2025-01-22..2025-04-30",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "313551b0-145b-4f84-8623-de1ebe36593c": {
       "title": "Ballet/Tap",
@@ -1112,7 +1112,7 @@
         "end": "1:30pm"
       },
       "dates_summary": "2025-01-22..2025-04-30",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "673f052e-e9d3-4bfd-aa3e-3b207da83dff": {
       "title": "Cantabile",
@@ -1126,7 +1126,7 @@
         "end": "11:00am"
       },
       "dates_summary": "2025-01-22..2025-04-30",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "541c6814-ec11-4379-b26f-7a5b9a5999d9": {
       "title": "Class Voice",
@@ -1140,7 +1140,7 @@
         "end": "2:45pm"
       },
       "dates_summary": "2025-01-22..2025-04-30",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "c0d19540-2e52-40f2-b624-294b93872497": {
       "title": "Concordia",
@@ -1154,7 +1154,7 @@
         "end": "2:30pm"
       },
       "dates_summary": "2025-01-22..2025-04-30",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "b8756f28-ff73-4d8a-b2ea-5ba0c596a61d": {
       "title": "Divino Voce",
@@ -1168,7 +1168,7 @@
         "end": "4:00pm"
       },
       "dates_summary": "2025-01-22..2025-04-30",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "18735c92-abd6-489f-af35-27078f9ac868": {
       "title": "Elementary Musical Theatre",
@@ -1182,7 +1182,7 @@
         "end": "12:15pm"
       },
       "dates_summary": "2025-01-22..2025-04-30",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "7e9059e0-924a-4af2-95da-4c6d8437a506": {
       "title": "Gloria Voce",
@@ -1196,7 +1196,7 @@
         "end": "1:30pm"
       },
       "dates_summary": "2025-01-22..2025-04-30",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "e52180f2-7b97-4f42-ba52-b9b86a84f0c7": {
       "title": "Improv Games and Concepts",
@@ -1210,7 +1210,7 @@
         "end": "2:45pm"
       },
       "dates_summary": "2025-01-22..2025-04-30",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "b4ab9657-d127-452a-aa2c-a9be50f0194b": {
       "title": "Music Explorers",
@@ -1224,7 +1224,7 @@
         "end": "9:45am"
       },
       "dates_summary": "2025-01-22..2025-04-30",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "fbd978b0-ac05-4c94-a119-b4fc0a7ad3d1": {
       "title": "Music Makers",
@@ -1238,7 +1238,7 @@
         "end": "1:30pm"
       },
       "dates_summary": "2025-01-22..2025-04-30",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "843b22df-8c8b-4cc4-8fe5-622cf62ebc5a": {
       "title": "Tap/Jazz",
@@ -1252,7 +1252,7 @@
         "end": "1:30pm"
       },
       "dates_summary": "2025-01-22..2025-04-30",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "933fed8c-21ab-4a17-b786-ec068924b258": {
       "title": "Tap/Jazz",
@@ -1266,7 +1266,7 @@
         "end": "2:45pm"
       },
       "dates_summary": "2025-01-22..2025-04-30",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "03bbc65b-cc12-4767-b057-fb05a9921ae2": {
       "title": "Auria",
@@ -1280,7 +1280,7 @@
         "end": "2:30pm"
       },
       "dates_summary": "2026-01-21..2026-04-29",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "58075460-7598-4b12-8581-c96f336df7c3": {
       "title": "Ballet/Tap",
@@ -1294,7 +1294,7 @@
         "end": "1:30pm"
       },
       "dates_summary": "2026-01-21..2026-04-29",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "bb6b7f6c-01ab-4e35-8428-3dedd7ecedd5": {
       "title": "Cantabile",
@@ -1308,7 +1308,7 @@
         "end": "11:00am"
       },
       "dates_summary": "2026-01-21..2026-04-29",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "e0f61561-29d6-4b3c-9437-e1075b119a1e": {
       "title": "Concordia",
@@ -1322,7 +1322,7 @@
         "end": "2:30pm"
       },
       "dates_summary": "2026-01-21..2026-04-29",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "7e8694ab-5f09-4d05-aea8-6938c227e2fd": {
       "title": "Divino Voce",
@@ -1336,7 +1336,7 @@
         "end": "4:00pm"
       },
       "dates_summary": "2026-01-21..2026-04-29",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "13a7443c-53e9-4234-825a-d43ebf0435c7": {
       "title": "Elementary Musical Theatre",
@@ -1350,7 +1350,7 @@
         "end": "12:15pm"
       },
       "dates_summary": "2026-01-21..2026-04-29",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "e3ca0edc-07d8-49e0-a14d-4bf9e0a95d4c": {
       "title": "Gloria Voce",
@@ -1364,7 +1364,7 @@
         "end": "1:30pm"
       },
       "dates_summary": "2026-01-21..2026-04-29",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "249cc02d-f614-4283-bfef-2e771144cf30": {
       "title": "Level 1 Tap/Jazz",
@@ -1378,7 +1378,7 @@
         "end": "2:45pm"
       },
       "dates_summary": "2026-01-21..2026-04-29",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "7f227bb0-49ae-41da-ab04-2cbb13b7e7db": {
       "title": "Level 2 Tap/Jazz",
@@ -1392,7 +1392,7 @@
         "end": "3:45pm"
       },
       "dates_summary": "2026-01-21..2026-04-29",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "75121172-637e-4aaa-a40c-7e07fea646a4": {
       "title": "Mini Class #1: Winter Wiggle Workout - Frozen Fun Edition",
@@ -1406,7 +1406,7 @@
         "end": "11:00am"
       },
       "dates_summary": "2026-01-21..2026-02-04",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "14999213-602d-4b36-8eac-161dc10e95d7": {
       "title": "Mini Class #2: Ocean Adventure - Finding Nemo Fun",
@@ -1420,7 +1420,7 @@
         "end": "11:00am"
       },
       "dates_summary": "2026-02-11..2026-02-25",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "6365a5a8-b08c-4fef-9c45-f7cf230091d7": {
       "title": "Mini Class #3: Toy Story Comedy Kid’s Club",
@@ -1434,7 +1434,7 @@
         "end": "11:00am"
       },
       "dates_summary": "2026-03-04..2026-03-18",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "87573fb6-f580-40f8-a6cd-4e9924b582ca": {
       "title": "Music Explorers",
@@ -1448,7 +1448,7 @@
         "end": "9:45am"
       },
       "dates_summary": "2026-01-21..2026-04-29",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "6c67bbc0-7291-43a2-b9cc-99317ea8fab9": {
       "title": "Music Makers",
@@ -1462,7 +1462,7 @@
         "end": "1:30pm"
       },
       "dates_summary": "2026-01-21..2026-04-29",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "d81796d9-f7e8-4606-9293-14a455272cbd": {
       "title": "Musical Theatre Solos",
@@ -1476,7 +1476,7 @@
         "end": "11:00am"
       },
       "dates_summary": "2026-01-21..2026-04-29",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "c831a825-d686-43d6-a43c-34cde5b58aec": {
       "title": "Silly Skits",
@@ -1490,7 +1490,7 @@
         "end": "10:00am"
       },
       "dates_summary": "2026-01-21..2026-04-29",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "5051dccc-4315-45c7-900a-886b95c07de1": {
       "title": "Sketch Comedy",
@@ -1504,7 +1504,7 @@
         "end": "1:30pm"
       },
       "dates_summary": "2026-01-21..2026-04-29",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "341be2c0-9597-49a9-8750-ee92fc0bca0d": {
       "title": "Triple Threat!",
@@ -1518,7 +1518,7 @@
         "end": "12:15pm"
       },
       "dates_summary": "2026-01-21..2026-04-29",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "23f62618-2c03-439d-af2c-fef7369ce068": {
       "title": "Auria",
@@ -1532,7 +1532,7 @@
         "end": "2:30pm"
       },
       "dates_summary": "2027-01-20..2027-04-28",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "f4d70acc-007b-43f1-ac4f-0f7ccaf4f47a": {
       "title": "Cantabile",
@@ -1546,7 +1546,7 @@
         "end": "11:00am"
       },
       "dates_summary": "2027-01-20..2027-04-28",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "91a24481-e00c-4b99-9930-f90563db70f2": {
       "title": "Concordia",
@@ -1560,7 +1560,7 @@
         "end": "2:30pm"
       },
       "dates_summary": "2027-01-20..2027-04-28",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "3edd5794-8643-42be-9812-9fad3c183334": {
       "title": "Creative Movement",
@@ -1574,7 +1574,7 @@
         "end": "1:15pm"
       },
       "dates_summary": "2027-01-20..2027-04-28",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "627054d3-edff-4531-be9a-bc4e9f9895c3": {
       "title": "Divino Voce",
@@ -1588,7 +1588,7 @@
         "end": "4:00pm"
       },
       "dates_summary": "2027-01-20..2027-04-28",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "1ac21845-6385-42f8-a2ad-54eca51ab20a": {
       "title": "Elementary Musical Theatre",
@@ -1602,7 +1602,7 @@
         "end": "12:15pm"
       },
       "dates_summary": "2027-01-20..2027-04-28",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "18d32a43-6e5c-4be0-82dc-7c81275b97b2": {
       "title": "Gloria Voce",
@@ -1616,7 +1616,7 @@
         "end": "1:30pm"
       },
       "dates_summary": "2027-01-20..2027-04-28",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "8e9001b6-0d26-4b8b-9971-69b8ffdfbf31": {
       "title": "Mini Class: Drama Games",
@@ -1630,7 +1630,7 @@
         "end": "11:00am"
       },
       "dates_summary": "2027-01-20..2027-02-24",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "21a08229-f5b3-4148-aa5d-bf55928a5824": {
       "title": "Mini Class: Fairy Tale Conspiracies",
@@ -1644,7 +1644,7 @@
         "end": "12:15pm"
       },
       "dates_summary": "2027-01-20..2027-02-24",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "a86842c4-3c77-4b04-b116-b0fd82902a03": {
       "title": "Mini Class: Scene Partners",
@@ -1658,7 +1658,7 @@
         "end": "10:00am"
       },
       "dates_summary": "2027-01-20..2027-02-24",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "a64f2842-c72b-49fe-83ed-6cd0bd32be0f": {
       "title": "Music Explorers",
@@ -1672,7 +1672,7 @@
         "end": "9:45am"
       },
       "dates_summary": "2027-01-20..2027-04-28",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "13f9a62b-c184-4965-85db-db459cb3a810": {
       "title": "Music Makers",
@@ -1686,7 +1686,21 @@
         "end": "1:30pm"
       },
       "dates_summary": "2027-01-20..2027-04-28",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
+    },
+    "class-bf6c84be-131": {
+      "title": "Musical Theatre Dance",
+      "semester": "Spring 2027",
+      "price": 195,
+      "no_early_registration_discount": false,
+      "early_registration_discount": 10,
+      "instructional_minutes": 840,
+      "class_times": {
+        "start": "10:00am",
+        "end": "11:00am"
+      },
+      "dates_summary": "2027-01-20..2027-04-28",
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "8a51fbca-f31f-42f0-80f5-bb91922b18fd": {
       "title": "So You Think You Know Shakespeare?",
@@ -1700,7 +1714,7 @@
         "end": "12:15pm"
       },
       "dates_summary": "2027-03-03..2027-04-28",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "7f1565a1-eeec-4461-aa9a-fc1c8bcd8b34": {
       "title": "Stories of the Bible",
@@ -1714,7 +1728,7 @@
         "end": "11:00am"
       },
       "dates_summary": "2027-03-03..2027-04-28",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "f667e6e4-f72a-460e-94c3-135976807a8f": {
       "title": "Tap/Jazz - Level 1",
@@ -1728,7 +1742,7 @@
         "end": "2:45pm"
       },
       "dates_summary": "2027-01-20..2027-04-28",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "08d1442e-c74a-46ac-8ae4-3aaa48735b37": {
       "title": "Tap/Jazz - Level 2",
@@ -1742,7 +1756,7 @@
         "end": "3:45pm"
       },
       "dates_summary": "2027-01-20..2027-04-28",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     },
     "0c0616d1-9856-4e4b-bf1f-0126a8aa5c34": {
       "title": "What’s the Moral, Aesop?",
@@ -1756,7 +1770,7 @@
         "end": "10:00am"
       },
       "dates_summary": "2027-03-03..2027-04-28",
-      "baselined_at": "2026-12-09T13:38:02.817Z"
+      "baselined_at": "2026-12-30T20:52:21.211Z"
     }
   }
 }
