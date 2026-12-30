@@ -78,6 +78,11 @@ export const headerData = {
         {
           text: 'Lessons',
           href: `${SITE.base}/lessons/`,
+          dividerAfter: true,
+        },
+        {
+          text: 'Tutors',
+          href: `${SITE.base}/tutors/`,
         },
         ...getPageMenuItems('Classes'),
       ],
@@ -143,6 +148,7 @@ export const footerData = {
         { text: 'Dance', href: `${SITE.base}/dance/` },
         { text: 'Drama', href: `${SITE.base}/drama/` },
         { text: 'Lessons', href: `${SITE.base}/lessons/` },
+        { text: 'Tutors', href: `${SITE.base}/tutors/` },
       ],
     },
     {

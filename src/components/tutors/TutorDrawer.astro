@@ -1,0 +1,156 @@
+---
+import { toHTML } from '@portabletext/to-html';
+import { Icon } from 'astro-icon/components';
+import SanityImage from '../common/SanityImage.astro';
+import { SITE } from '~/utils/config';
+import { getInitials, type Tutor } from '../../utils/tutors';
+
+export interface Props {
+  tutor: Tutor;
+}
+
+const { tutor } = Astro.props;
+const cardId = `tutor-${tutor.slug}`;
+const drawerId = `${cardId}-drawer`;
+const labelId = `${cardId}-label`;
+const hasHeadshot = Boolean(tutor.headshot?.asset?._id);
+---
+
+<div
+  id={drawerId}
+  class="fixed top-24 right-0 bottom-0 z-40 w-full max-w-2xl translate-x-full p-3 pt-1 transition-transform"
+  tabindex="-1"
+  aria-labelledby={labelId}
+>
+  <div
+    class="relative h-full overflow-y-auto rounded-md border-l border-gray-200 bg-white/95 p-5 shadow-2xl backdrop-blur sm:p-6 dark:border-gray-700 dark:bg-gray-800/95"
+  >
+    <div class="mb-5 flex items-start justify-between gap-4">
+      <div>
+        <h3
+          id={labelId}
+          class="font-heading text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl dark:text-white"
+        >
+          {tutor.name}
+        </h3>
+        {
+          tutor.class_types.length > 0 && (
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              {tutor.class_types.map((classType) => (
+                <span class="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-800 dark:bg-blue-900/40 dark:text-blue-200">
+                  {classType}
+                </span>
+              ))}
+            </div>
+          )
+        }
+      </div>
+
+      <button
+        type="button"
+        data-drawer-hide={drawerId}
+        aria-controls={drawerId}
+        class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-gray-200 text-sm text-gray-600 hover:bg-gray-300 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600"
+      >
+        <Icon name="tabler:x" class="h-4 w-4" />
+        <span class="sr-only">Close bio for {tutor.name}</span>
+      </button>
+    </div>
+
+    <div class="flow-root">
+      <div class="mx-auto mb-4 w-48 sm:float-left sm:mr-6 sm:mb-3 sm:w-52">
+        {
+          hasHeadshot && tutor.headshot ? (
+            <SanityImage
+              image={tutor.headshot}
+              alt={tutor.name}
+              width={400}
+              height={500}
+              sizes="(min-width: 640px) 13rem, 12rem"
+              mode="cover"
+              className="aspect-[4/5] w-full rounded-xl object-cover shadow-sm"
+            />
+          ) : (
+            <div
+              class="flex aspect-[4/5] w-full items-center justify-center rounded-xl bg-gray-200 text-4xl font-bold text-gray-500 dark:bg-gray-700 dark:text-gray-300"
+              aria-hidden="true"
+            >
+              {getInitials(tutor.name)}
+            </div>
+          )
+        }
+      </div>
+
+      {
+        tutor.bio.length > 0 ? (
+          <div class="prose dark:prose-invert max-w-none" set:html={toHTML(tutor.bio)} />
+        ) : (
+          <p class="text-gray-500 italic dark:text-gray-400">Bio coming soon.</p>
+        )
+      }
+    </div>
+
+    {
+      tutor.currentClasses.length > 0 && (
+        <div class="mt-6 border-t border-gray-200 pt-5 dark:border-gray-700">
+          <h4 class="font-heading mb-3 text-lg font-semibold text-gray-900 dark:text-white">Current Classes</h4>
+          <ul class="space-y-2">
+            {tutor.currentClasses.map((classItem) => (
+              <li class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm transition hover:border-blue-300 hover:bg-blue-50/40 dark:border-gray-700 dark:hover:border-blue-700 dark:hover:bg-gray-700/60">
+                <a href={`${SITE.base}${classItem.moreInfoLink}`} class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-semibold text-gray-900 dark:text-white">{classItem.title}</span>
+                    {classItem.isOpenForRegistration && (
+                      <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200">
+                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                        Open
+                      </span>
+                    )}
+                  </div>
+                  <div class="text-xs text-gray-500 dark:text-gray-400">
+                    {classItem.class_type} · Grades {classItem.grades.min}–{classItem.grades.max} ·{' '}
+                    {classItem.semester}
+                  </div>
+                </a>
+                <div class="flex shrink-0 items-center gap-2">
+                  {classItem.isOpenForRegistration && classItem.registrationLink && (
+                    <a
+                      href={classItem.registrationLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="rounded-md bg-emerald-700 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-700"
+                    >
+                      Register
+                    </a>
+                  )}
+                  <a
+                    href={`${SITE.base}${classItem.moreInfoLink}`}
+                    aria-label={`View details for ${classItem.title}`}
+                    class="text-gray-400 hover:text-gray-700 dark:hover:text-white"
+                  >
+                    <Icon name="tabler:arrow-right" class="h-4 w-4" />
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
+    {
+      tutor.offersPrivateLessons && (
+        <div class="mt-6 border-t border-gray-200 pt-5 dark:border-gray-700">
+          <a
+            href={`${SITE.base}/lessons/`}
+            class="text-primary dark:text-accent inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
+          >
+            <Icon name="tabler:music" class="h-4 w-4" />
+            <span>Also offers private lessons — view Private Lessons</span>
+            <Icon name="tabler:arrow-right" class="h-3.5 w-3.5" />
+          </a>
+        </div>
+      )
+    }
+  </div>
+</div>

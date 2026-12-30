@@ -1,0 +1,151 @@
+---
+import HeroText from '../components/widgets/HeroText.astro';
+import Layout from '../layouts/PageLayout.astro';
+import TutorCard from '../components/tutors/TutorCard.astro';
+import TutorDrawer from '../components/tutors/TutorDrawer.astro';
+import { fetchAll as fetchAllTutors } from '../queries/Tutors';
+import { fetchAll as fetchAllSemestersWithClasses } from '../queries/SemesterWithClasses';
+import { attachCurrentClasses, collectAvailableClassTypes } from '../utils/tutors';
+import { SITE } from '~/utils/config';
+
+const metadata = {
+  title: 'Tutors | TCHA',
+  description:
+    'Meet the TCHA tutors teaching choir, dance, and drama classes for homeschool students.',
+  openGraph: {
+    images: [{ url: '~/assets/images/default.png', width: 1200, height: 630 }],
+  },
+};
+
+const [rawTutors, semestersWithClasses] = await Promise.all([fetchAllTutors(), fetchAllSemestersWithClasses({})]);
+const tutors = attachCurrentClasses(rawTutors, semestersWithClasses);
+const classTypes = collectAvailableClassTypes(tutors);
+---
+
+<Layout metadata={metadata}>
+  <HeroText
+    tagline="Classes"
+    title="Our Tutors"
+    subtitle="Meet the artists and educators who teach choir, dance, and drama classes with TCHA. Select any tutor to read their full bio and see their current classes."
+  />
+
+  <section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-24">
+    {
+      classTypes.length > 1 && (
+        <div
+          class="mb-10 flex flex-wrap items-center justify-center gap-2"
+          role="group"
+          aria-label="Filter tutors by program"
+          data-tutor-filters
+        >
+          <button
+            type="button"
+            data-filter-type="all"
+            aria-pressed="true"
+            class="tutor-filter-btn cursor-pointer rounded-full border border-blue-700 bg-blue-700 px-4 py-1.5 text-sm font-medium text-white transition hover:bg-blue-800 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none dark:border-blue-600 dark:bg-blue-600"
+          >
+            All ({tutors.length})
+          </button>
+          {classTypes.map((classType) => {
+            const count = tutors.filter((t) => t.class_types.includes(classType)).length;
+            return (
+              <button
+                type="button"
+                data-filter-type={classType}
+                aria-pressed="false"
+                class="tutor-filter-btn cursor-pointer rounded-full border border-gray-300 bg-white px-4 py-1.5 text-sm font-medium text-gray-700 transition hover:border-gray-400 hover:bg-gray-50 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
+              >
+                {classType} ({count})
+              </button>
+            );
+          })}
+        </div>
+      )
+    }
+
+    {
+      tutors.length > 0 ? (
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-tutor-grid>
+          {tutors.map((tutor) => (
+            <TutorCard tutor={tutor} />
+          ))}
+        </div>
+      ) : (
+        <p class="text-center text-gray-500 dark:text-gray-400">Tutor profiles are coming soon.</p>
+      )
+    }
+
+    {tutors.map((tutor) => <TutorDrawer tutor={tutor} />)}
+
+    <p class="text-muted mt-12 text-center text-sm dark:text-gray-400">
+      Looking for one-on-one music instruction? Visit our{' '}
+      <a href={`${SITE.base}/lessons/`} class="text-primary font-semibold hover:underline">
+        Private Lessons
+      </a>{' '}
+      page.
+    </p>
+  </section>
+</Layout>
+
+<script>
+  const ACTIVE_CLASSES = [
+    'border-blue-700',
+    'bg-blue-700',
+    'text-white',
+    'hover:bg-blue-800',
+    'dark:border-blue-600',
+    'dark:bg-blue-600',
+  ];
+  const INACTIVE_CLASSES = [
+    'border-gray-300',
+    'bg-white',
+    'text-gray-700',
+    'hover:border-gray-400',
+    'hover:bg-gray-50',
+    'dark:border-gray-600',
+    'dark:bg-gray-800',
+    'dark:text-gray-200',
+    'dark:hover:bg-gray-700',
+  ];
+
+  function initTutorsPage() {
+    const filterContainer = document.querySelector<HTMLElement>('[data-tutor-filters]');
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-tutor-card]'));
+
+    if (filterContainer && cards.length > 0) {
+      const buttons = Array.from(filterContainer.querySelectorAll<HTMLButtonElement>('[data-filter-type]'));
+
+      const applyFilter = (selectedType: string) => {
+        buttons.forEach((btn) => {
+          const isActive = btn.dataset.filterType === selectedType;
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          btn.classList.remove(...(isActive ? INACTIVE_CLASSES : ACTIVE_CLASSES));
+          btn.classList.add(...(isActive ? ACTIVE_CLASSES : INACTIVE_CLASSES));
+        });
+
+        cards.forEach((card) => {
+          const types: string[] = JSON.parse(card.dataset.classTypes || '[]');
+          const matches = selectedType === 'all' || types.includes(selectedType);
+          card.classList.toggle('hidden', !matches);
+        });
+      };
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyFilter(btn.dataset.filterType || 'all');
+        });
+      });
+    }
+
+    const hash = window.location.hash.substring(1);
+    if (hash) {
+      const el = document.getElementById(hash);
+      if (el) {
+        window.scrollTo(0, el.offsetTop - 100);
+        document.getElementById(`${hash}-button`)?.click();
+      }
+    }
+  }
+
+  document.addEventListener('astro:page-load', initTutorsPage);
+</script>
